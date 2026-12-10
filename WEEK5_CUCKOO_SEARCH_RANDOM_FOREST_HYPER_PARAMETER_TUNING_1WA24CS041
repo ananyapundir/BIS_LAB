@@ -1,0 +1,60 @@
+import numpy as np
+from sklearn.datasets import load_iris
+from sklearn.ensemble import RandomForestClassifier
+from sklearn.model_selection import train_test_split, cross_val_score
+from sklearn.metrics import accuracy_score, confusion_matrix
+
+iris = load_iris()
+X, y = iris.data, iris.target
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42)
+
+N = 5
+MAX_ITER = 5
+Pa = 0.25
+lower = np.array([10, 2, 2])
+upper = np.array([200, 20, 10])
+nests = np.random.uniform(lower, upper, (N, 3))
+
+
+def fitness(nest):
+    model = RandomForestClassifier(
+        n_estimators=int(nest[0]),
+        max_depth=int(nest[1]),
+        min_samples_split=int(nest[2]),
+        random_state=42)
+    score = cross_val_score(
+        model, X_train, y_train, cv=5).mean()
+    return 1 - score
+
+
+scores = np.array([fitness(n) for n in nests])
+best = nests[np.argmin(scores)].copy()
+for iteration in range(MAX_ITER):
+    for i in range(N):
+        new_nest = nests[i] + np.random.normal(0, 1, 3)
+        new_nest = np.clip(new_nest, lower, upper)
+        new_score = fitness(new_nest)
+        j = np.random.randint(N)
+        if new_score < scores[j]:
+            nests[j] = new_nest
+            scores[j] = new_score
+    count = max(1, int(Pa * N))
+    worst = np.argsort(scores)[-count:]
+    for i in worst:
+        nests[i] = np.random.uniform(lower, upper)
+        scores[i] = fitness(nests[i])
+    best = nests[np.argmin(scores)].copy()
+
+params = {
+    'n_estimators': int(best[0]),
+    'max_depth': int(best[1]),
+    'min_samples_split': int(best[2])}
+model = RandomForestClassifier(**params, random_state=42)
+model.fit(X_train, y_train)
+y_pred = model.predict(X_test)
+print("Best Parameters:", params)
+print("Accuracy:", accuracy_score(y_test, y_pred))
+print("Confusion Matrix:")
+print(confusion_matrix(y_test, y_pred))
+print("Optimization Completed")
