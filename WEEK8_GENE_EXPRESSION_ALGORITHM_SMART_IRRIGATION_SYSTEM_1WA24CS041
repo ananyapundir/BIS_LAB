@@ -1,0 +1,83 @@
+import random
+
+COST = [4, 3, 1, 5]
+SLOTS = ["Morning", "Late Morning", "Afternoon", "Evening"]
+TOTAL = 2000
+LOW, HIGH = 400, 600
+
+# Parameters
+population_size = 50
+number_of_genes = 4           
+bits_per_gene = 16
+mutation_rate = 0.02
+crossover_rate = 0.8
+number_of_generations = 100
+
+
+def objective_function(x):
+    c = sum(xi / 100 * ci for xi, ci in zip(x, COST))
+    return c + 0.2 * (TOTAL - sum(x)) ** 2
+
+
+def random_chromosome():
+    return [random.randint(0, 1) for _ in range(number_of_genes * bits_per_gene)]
+
+
+
+def express(chromosome):
+    x = []
+    for g in range(number_of_genes):
+        bits = chromosome[g * bits_per_gene:(g + 1) * bits_per_gene]
+        value = int("".join(map(str, bits)), 2)
+        x.append(LOW + value * (HIGH - LOW) / (2 ** bits_per_gene - 1))
+    return x
+
+
+def fitness(chromosome):
+    return objective_function(express(chromosome))
+
+
+def select(population, fits, k=3):
+    idx = random.sample(range(len(population)), k)
+    return population[min(idx, key=lambda i: fits[i])][:]
+
+
+def crossover(p1, p2):
+    if random.random() < crossover_rate:
+        point = random.randint(1, len(p1) - 1)
+        return p1[:point] + p2[point:], p2[:point] + p1[point:]
+    return p1[:], p2[:]
+
+
+def mutate(chromosome):
+    return [1 - b if random.random() < mutation_rate else b for b in chromosome]
+
+
+
+population = [random_chromosome() for _ in range(population_size)]
+best, best_fit = None, float("inf")
+history = []
+
+for generation in range(1, number_of_generations + 1):
+    
+    fits = [fitness(c) for c in population]
+    for c, f in zip(population, fits):
+        if f < best_fit:
+            best, best_fit = c[:], f
+    history.append(best_fit)
+    new_population = [best[:]]                 
+    while len(new_population) < population_size:
+        c1, c2 = crossover(select(population, fits), select(population, fits))
+        new_population += [mutate(c1), mutate(c2)]
+    population = new_population[:population_size]
+
+
+x = express(best)
+print("SMART IRRIGATION SYSTEM OPTIMIZATION\n")
+for slot, litres in zip(SLOTS, x):
+    print(f"{slot:<13}: {litres:.2f} litres")
+print(f"\nTotal water supplied   : {sum(x):.2f} litres")
+print(f"Total optimization cost: Rs. {best_fit:.2f}")
+print("\nBest Fitness Across Generations:")
+for g in range(0, number_of_generations, 10):
+    print(f"Generation {g + 1}: {history[g]:.4f}")
