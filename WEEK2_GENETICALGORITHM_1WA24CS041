@@ -1,0 +1,102 @@
+import random
+
+doctors = ["D1", "D2", "D3", "D4", "D5", "D6"]
+shifts = ["Morning", "Evening", "Night"]
+senior_doctors = {"D3", "D4", "D5"}
+population_size = 10
+generations = 100
+mutation_rate = 0.2
+
+
+def generate_population():
+    population = []
+    for _ in range(population_size):
+        chromosome = (["Morning", "Morning"] +
+                      ["Evening", "Evening"] +
+                      ["Night", "Night"])
+        random.shuffle(chromosome)
+        population.append(chromosome)
+    return population
+
+
+def calculate_fitness(chromosome):
+    penalty = 0
+    for shift in shifts:
+        count = chromosome.count(shift)
+        penalty += abs(count - 2)
+    if chromosome[0] == "Night":
+        penalty += 10
+    if chromosome[1] != "Morning":
+        penalty += 2
+    for shift in shifts:
+        senior_count = 0
+        for i in range(len(doctors)):
+            if chromosome[i] == shift and doctors[i] in senior_doctors:
+                senior_count += 1
+        if senior_count == 0:
+            penalty += 10
+    fitness = 1 / (1 + penalty)
+    return fitness
+
+
+def selection(population):
+    population.sort(key=calculate_fitness, reverse=True)
+    return population[:2]
+
+
+def crossover(parent1, parent2):
+    point = random.randint(1, len(doctors) - 1)
+    child = parent1[:point] + parent2[point:]
+    for shift in shifts:
+        while child.count(shift) > 2:
+            for i in range(len(child)):
+                if child[i] == shift:
+                    child[i] = min(shifts, key=lambda s: child.count(s))
+                    break
+        while child.count(shift) < 2:
+            for i in range(len(child)):
+                if child.count(child[i]) > 2:
+                    child[i] = shift
+                    break
+    return child
+
+
+def mutation(chromosome):
+    if random.random() < mutation_rate:
+        i, j = random.sample(range(len(chromosome)), 2)
+        chromosome[i], chromosome[j] = chromosome[j], chromosome[i]
+    return chromosome
+
+
+def genetic_algorithm():
+    population = generate_population()
+    best_chromosome = None
+    best_fitness = 0
+    for generation in range(generations):
+        selected = selection(population)
+        new_population = selected.copy()
+        while len(new_population) < population_size:
+            parent1, parent2 = random.choices(selected, k=2)
+            child = crossover(parent1, parent2)
+            child = mutation(child)
+            new_population.append(child)
+        population = new_population
+        current_best = max(population, key=calculate_fitness)
+        current_fitness = calculate_fitness(current_best)
+        if current_fitness > best_fitness:
+            best_fitness = current_fitness
+            best_chromosome = current_best.copy()
+        if best_fitness == 1.0:
+            break
+    return best_chromosome, best_fitness
+
+
+best_roster, fitness = genetic_algorithm()
+print("Best Duty Doctor Schedule")
+for i in range(len(doctors)):
+    print(doctors[i], "->", best_roster[i])
+for shift in shifts:
+    assigned = [doctors[i] for i in range(len(doctors)) if best_roster[i] == shift]
+    print(shift, "=", len(assigned), "doctors:", assigned)
+print("Fitness:", round(fitness, 3))
+print("Conflicts:", round((1 / fitness) - 1, 3))
