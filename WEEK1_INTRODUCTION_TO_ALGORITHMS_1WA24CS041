@@ -1,0 +1,76 @@
+# Week 1: Introduction of Algorithms
+
+**Date:** 03/10/26
+
+## 1) Genetic Algorithm (GA)
+
+GA is a nature-inspired optimization technique based on natural selection and evolution. It improves possible solutions over generations using selection, crossover and mutation to find an optimal or near-optimal solution.
+
+**3 Real-world Applications**
+
+1. **Scheduling:** used to create efficient employee work schedules, exam timetables and machine production schedules.
+2. **Engineering Design:** used to optimize designs such as aircraft wings, bridges, vehicle components and mechanical systems.
+3. **Machine Learning:** used for feature selection and hyperparameter optimization to improve the performance of machine learning models.
+
+## 2) Particle Swarm Optimization (PSO)
+
+PSO is a nature-inspired optimization algorithm based on the social behavior of birds flocking or fish schooling. It uses a group of particles that move through the search space and improve their positions by learning from their own best positions and the swarm's best position.
+
+**3 Real-world Applications**
+
+1. **Engineering Design:** used to optimize the design of components such as motors, antennas, structures and control systems.
+2. **Machine Learning:** used for feature selection and neural network training.
+3. **Power Systems:** used for economic load dispatch and power generation optimization.
+
+## 3) Ant Colony Optimization (ACO)
+
+ACO is a nature-inspired optimization algorithm based on the foraging behavior of ants. It uses pheromone trails to guide ants towards promising routes and is used to solve problems like the TSP.
+
+**Applications**
+
+1. **Routing:** finding efficient paths in networks.
+2. **Scheduling:** optimizing job and task schedules.
+3. **Logistics:** planning delivery and transportation routes.
+
+## 4) Cuckoo Search (CS)
+
+Cuckoo Search is a nature-inspired optimization algorithm based on the brood parasitism behavior of the cuckoo bird. It uses Lévy flights to explore new solutions and replace poor solutions.
+
+**Applications**
+
+1. **Engineering:** optimize design and systems.
+2. **Machine Learning:** selecting features and tuning models.
+3. **Data Mining:** finding useful patterns in data.
+
+## 5) Parallel Cellular Algorithms
+
+Parallel Cellular Algorithms are inspired by biological cells and cellular automata. Each cell represents a possible solution and interacts with its neighbouring cells to improve overall solutions.
+
+**Applications**
+
+1. **Image Processing:** image enhancement and segmentation.
+2. **Scheduling:** optimizing tasks and timetables.
+3. **Engineering:** solving complex design problems.
+
+Other uses: traffic simulation and large-scale scheduling.
+
+## 6) Grey Wolf Optimizer (GWO)
+
+Grey Wolf Optimizer is a nature-inspired optimization algorithm based on the social hierarchy and hunting behavior of grey wolves. It uses alpha, beta and delta wolves to guide other wolves towards the optimal solution.
+
+**3 Real-world Applications**
+
+1. **Engineering:** optimization of systems and component designs.
+2. **Machine Learning:** feature selection and model optimization.
+3. **Data Analysis:** solving complex optimization problems.
+4. Solar energy optimization, robot control, feature selection.
+
+## 7) Gene Expression Algorithms (GEA)
+
+Gene Expression Algorithms are inspired by the gene expression process in living organisms. They use genetic sequences and evolve them through selection, crossover, mutation and gene expression to find the optimal solution.
+
+**Applications**
+
+1. **Engineering:** optimization of design and systems.
+2. **Machine Learning:** selecting features and optimizing models.
+3. **Data Analysis:** finding patterns and useful data.
